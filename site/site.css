@@ -791,3 +791,13 @@ p{margin:0} ul,ol{margin:0;padding:0;list-style:none}
 .ui,.dt-card,.w-rect,.la,.nt,.btn.glass,.pill,.nav.solid .nav-in{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .nav.solid .nav-in{background:rgba(18,15,34,.92)}
 .ui,.dt-card{background-color:rgba(24,20,44,.78)}
+
+/* badges officiels App Store et Google Play (non modifiés) */
+.badge{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
+.badge img{display:block;height:50px;width:auto}
+.badge.big img{height:58px}
+a.badge:hover{transform:translateY(-2px)}
+.badge.soon{cursor:default}
+.badge.soon small{position:absolute;bottom:calc(100% + 6px);right:0;padding:3px 9px;border-radius:999px;background:var(--coral);color:#1a1230;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;z-index:1}
+.ctas:has(.badge){flex-direction:row;flex-wrap:wrap;align-items:center;row-gap:30px;column-gap:14px}
+.ctas .badge{flex:none}
