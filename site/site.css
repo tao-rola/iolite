@@ -64,6 +64,8 @@ p{margin:0} ul,ol{margin:0;padding:0;list-style:none}
 .store span{display:flex;flex-direction:column;line-height:1.08;text-align:left}
 .store small{font-size:11.5px;opacity:.75}
 .store b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.store.soon{background:rgba(255,255,255,.04);color:rgba(255,255,255,.62);cursor:default;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.store.soon:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .link{display:inline-flex;align-items:center;gap:7px;color:var(--lav2);font-weight:650;margin-top:26px;font-size:17px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
 .ctas.center{justify-content:center}
