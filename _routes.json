@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/site/site.css",
+    "/site/site.js",
+    "/site/img/*",
+    "/site/fonts/*",
+    "/site/vendor/*",
+    "/icon-*",
+    "/favicon.png",
+    "/apple-touch-icon.png",
+    "/portfolio/assets/*"
+  ]
+}

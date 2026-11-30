@@ -2,6 +2,13 @@
 (function () {
   var APP_STORE_URL = 'https://apps.apple.com/fr/app/iolite-heures-et-salaire/id6835842075';
   var doc = document.documentElement, body = document.body;
+  // une seule exécution par image pour les fonctions liées au défilement
+  function onFrame(fn) { var q = 0; return function () { if (!q) q = requestAnimationFrame(function () { q = 0; fn(); }); }; }
+  // animations en boucle (bandeaux, icônes flottantes…) mises en pause quand elles sont hors de l'écran
+  if ('IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('main > section, .band, footer').forEach(function (el) { pio.observe(el); });
+  }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -66,10 +73,14 @@
   if (fine && !reduce) {
     body.classList.add('has-mouse');
     var fan = document.querySelector('.fan'), mx = 0, my = 0, raf = 0;
+    var glow = document.querySelector('.cursor-glow'), px = 0, py = 0;
     addEventListener('pointermove', function (e) {
-      doc.style.setProperty('--mx', e.clientX + 'px'); doc.style.setProperty('--my', e.clientY + 'px');
-      mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
-      if (fan && !raf) raf = requestAnimationFrame(function () { raf = 0; fan.style.setProperty('--ry', (-14 + mx * 22) + 'deg'); fan.style.setProperty('--rx', (8 - my * 14) + 'deg'); });
+      px = e.clientX; py = e.clientY; mx = px / innerWidth - .5; my = py / innerHeight - .5;
+      if (!raf) raf = requestAnimationFrame(function () {
+        raf = 0;
+        if (glow) glow.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+        if (fan) { fan.style.setProperty('--ry', (-14 + mx * 22) + 'deg'); fan.style.setProperty('--rx', (8 - my * 14) + 'deg'); }
+      });
     }, { passive: true });
     document.querySelectorAll('.lock3d[data-tilt], .wg[data-tilt]').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
@@ -102,7 +113,7 @@
         var n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
         words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
       };
-      lit(); addEventListener('scroll', lit, { passive: true });
+      lit(); addEventListener('scroll', onFrame(lit), { passive: true });
     }
   }
 
@@ -117,7 +128,7 @@
       var mob = innerWidth <= 960;
       evs.forEach(function (ev, i) { var at = mob ? i / (evs.length - 1) : parseFloat(ev.style.getPropertyValue('--p')); ev.classList.toggle('on', p >= at - .02); });
     };
-    draw(); addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw);
+    draw(); addEventListener('scroll', onFrame(draw), { passive: true }); addEventListener('resize', onFrame(draw));
   }
 
   /* ---------- simulateur ---------- */
@@ -192,7 +203,8 @@
       g.to(el, { y: i % 2 ? 14 : -14, x: i % 2 ? -6 : 6, duration: 3 + i * .6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.6 });
     });
     // fond : léger défilement du dégradé
-    g.to(doc, { '--by': '-18vh', ease: 'none', scrollTrigger: { trigger: body, start: 'top top', end: 'bottom bottom', scrub: true } });
+    // parallaxe du fond : on déplace le calque lui-même (une variable CSS sur <html> recalculait toute la page à chaque image)
+    if (has('.bg-mesh')) g.to('.bg-mesh', { y: function () { return -innerHeight * .18; }, ease: 'none', scrollTrigger: { trigger: body, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
 
     // apparitions au défilement
     g.set('[data-reveal]', { opacity: 0, y: 70 });

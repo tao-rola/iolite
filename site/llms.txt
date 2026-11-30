@@ -4,10 +4,10 @@
 
 ## L'essentiel
 - Pointage des heures en un geste, journées continues ou coupées, fins de journée après minuit, pauses, repos, congés, absences.
-- Estimation du salaire brut et net : heures supplémentaires majorées (Code du travail : +25 % jusqu'à 43 h puis +50 % ; ou convention hôtels-cafés-restaurants), repas fournis, jours fériés, congés payés, taux horaire ou salaire mensuel.
+- Estimation du salaire brut et net : heures supplémentaires majorées (Code du travail : +25 % jusqu'à 43 h puis +50 % ; ou convention collective : hôtels-cafés-restaurants, commerce alimentaire, Syntec, métallurgie, bâtiment…), repas fournis, jours fériés, congés payés, taux horaire ou salaire mensuel.
 - Planning synchronisé par lien iCal (Combo, Skello, Google Agenda, ADE…) ou fichier .ics ; notification si le planning du lendemain change ; écart entre prévu et réalisé.
 - Statistiques par semaine, mois et année ; calendrier coloré ; compteur de congés payés.
-- Assistant intégré : résumé chaque dimanche, alertes au-delà de 10 h par jour, sur l'amplitude et sur le repos minimum de 11 h, questions en français.
+- Assistant IA intégré : répond en français aux questions sur ses heures, son salaire et ses congés, à partir de ses propres données (après accord) ; résumé chaque dimanche, alertes au-delà de 10 h par jour, sur l'amplitude et sur le repos minimum de 11 h, questions en français.
 - iPhone : activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, Face ID, rappels, notifications.
 - Plusieurs emplois, chacun avec son contrat et son planning ; export et suppression des données.
 - Données hébergées dans l'Union européenne (Irlande), sans publicité ni pistage ; l'employeur n'a pas accès aux données.
@@ -16,10 +16,10 @@
 - Contact : contact@iolite.team
 
 ## Pages
-- [iolite](https://iolite.team/) : iolite compte vos heures de travail, estime votre salaire net (heures sup, repas, fériés, congés) et suit votre planning Combo ou Skello. Sur iPhone et sur le web.
-- [Fonctionnalités : pointage, salaire net, planning et statistiques](https://iolite.team/fonctionnalites) : Pointage en un geste, calcul du salaire net avec heures supplémentaires, planning iCal synchronisé, statistiques et assistant : tout ce que fait iolite.
+- [iolite](https://iolite.team/) : iolite compte vos heures, estime votre salaire net, suit votre planning et répond à vos questions avec son assistant IA. Gratuit sur iPhone et sur le web.
+- [Fonctionnalités : pointage, salaire net, planning et statistiques](https://iolite.team/fonctionnalites) : Pointage en un geste, salaire net avec heures supplémentaires, planning iCal synchronisé et assistant IA qui répond à vos questions : tout ce que fait iolite.
 - [Application iPhone de pointage des heures](https://iolite.team/iphone) : Activité en direct, Dynamic Island, widgets, Face ID et notifications : l'app iPhone iolite pour suivre vos heures et votre salaire.
-- [Suivi des heures pour tous les métiers aux horaires variables](https://iolite.team/pour-qui) : Commerce, logistique, industrie, santé, sécurité, propreté, événementiel, restauration, étudiants, intérim : iolite compte les heures de tous les métiers aux horaires variables, même après minuit.
+- [Suivi des heures pour tous les métiers aux horaires variables](https://iolite.team/pour-qui) : Commerce, logistique, santé, sécurité, restauration, étudiants, intérim : iolite compte les heures de tous les métiers aux horaires variables.
 - [Aide et questions fréquentes](https://iolite.team/aide) : Réponses aux questions sur iolite : disponibilité, calcul du salaire, heures supplémentaires, planning Combo, données personnelles et contact.
 - [Politique de confidentialité](https://iolite.team/confidentialite) : Quelles données iolite enregistre, où elles sont hébergées (Union européenne) et comment les exporter ou les supprimer.
 

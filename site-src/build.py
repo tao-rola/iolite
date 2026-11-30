@@ -9,17 +9,18 @@ WEB_APP = 'https://iolite-app.pages.dev'
 STATUS_BG = '#4a4c95'
 
 SITE = 'https://iolite.team'
-UPDATED = '2026-11-10'
+UPDATED = '2026-11-30'
+APP_STORE = 'https://apps.apple.com/fr/app/iolite-heures-et-salaire/id6835842075'
 # nom de page : (adresse, titre, description, fil d'Ariane)
 PAGES = {
     'index':          ('/', "iolite · L'app pour compter ses heures et estimer son salaire net",
-                       "iolite compte vos heures de travail, estime votre salaire net (heures sup, repas, fériés, congés) et suit votre planning Combo ou Skello. Sur iPhone et sur le web.", None),
+                       "iolite compte vos heures, estime votre salaire net, suit votre planning et répond à vos questions avec son assistant IA. Gratuit sur iPhone et sur le web.", None),
     'fonctionnalites':('/fonctionnalites', 'Fonctionnalités : pointage, salaire net, planning et statistiques · iolite',
-                       "Pointage en un geste, calcul du salaire net avec heures supplémentaires, planning iCal synchronisé, statistiques et assistant : tout ce que fait iolite.", 'Fonctionnalités'),
+                       "Pointage en un geste, salaire net avec heures supplémentaires, planning iCal synchronisé et assistant IA qui répond à vos questions : tout ce que fait iolite.", 'Fonctionnalités'),
     'iphone':         ('/iphone', "Application iPhone de pointage des heures · iolite",
                        "Activité en direct, Dynamic Island, widgets, Face ID et notifications : l'app iPhone iolite pour suivre vos heures et votre salaire.", "L'app iPhone"),
     'pour-qui':       ('/pour-qui', 'Suivi des heures pour tous les métiers aux horaires variables · iolite',
-                       "Commerce, logistique, industrie, santé, sécurité, propreté, événementiel, restauration, étudiants, intérim : iolite compte les heures de tous les métiers aux horaires variables, même après minuit.", 'Pour qui'),
+                       "Commerce, logistique, santé, sécurité, restauration, étudiants, intérim : iolite compte les heures de tous les métiers aux horaires variables.", 'Pour qui\u00a0?'),
     'aide':           ('/aide', 'Aide et questions fréquentes · iolite',
                        "Réponses aux questions sur iolite : disponibilité, calcul du salaire, heures supplémentaires, planning Combo, données personnelles et contact.", 'Aide'),
     'confidentialite':('/confidentialite', 'Politique de confidentialité · iolite',
@@ -81,14 +82,17 @@ import json, html as H
 
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "iolite", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png", "width": 512, "height": 512},
-       "email": "contact@iolite.team", "contactPoint": {"@type": "ContactPoint", "email": "contact@iolite.team", "contactType": "customer support", "availableLanguage": "fr"}}
+       "email": "contact@iolite.team", "sameAs": [APP_STORE], "contactPoint": {"@type": "ContactPoint", "email": "contact@iolite.team", "contactType": "customer support", "availableLanguage": "fr"}}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": "iolite", "url": SITE + "/", "inLanguage": "fr-FR", "publisher": {"@id": SITE + "/#org"}}
-APP = {"@type": "SoftwareApplication", "@id": SITE + "/#app", "name": "iolite", "url": SITE + "/",
+APP = {"@type": ["SoftwareApplication", "MobileApplication"], "@id": SITE + "/#app", "name": "iolite", "alternateName": "Iolite – Heures et salaire", "url": SITE + "/",
+       "downloadUrl": APP_STORE, "installUrl": APP_STORE, "sameAs": [APP_STORE], "softwareVersion": "1.0", "isAccessibleForFree": True,
+       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": APP_STORE},
+       "countriesSupported": "FR", "contentRating": "4+",
        "applicationCategory": "BusinessApplication", "applicationSubCategory": "Suivi du temps de travail",
        "operatingSystem": "iOS 17 ou ultérieur, navigateur web", "inLanguage": "fr-FR", "image": SITE + "/icon-512.png",
        "screenshot": [SITE + "/site/img/shift.webp", SITE + "/site/img/stats.webp", SITE + "/site/img/month.webp"],
        "description": "Application iPhone et web pour compter ses heures de travail, estimer son salaire net (heures supplémentaires majorées, repas fournis, jours fériés, congés payés) et suivre son planning (Combo, Skello, tout lien iCal).",
-       "featureList": ["Pointage des heures en un geste", "Journées continues ou coupées", "Estimation du salaire brut et net", "Heures supplémentaires majorées (Code du travail ou convention HCR)", "Repas fournis, jours fériés et congés payés", "Planning synchronisé par lien iCal (Combo, Skello, Google Agenda, ADE)", "Alertes sur les temps de repos et au-delà de 10 h par jour", "Résumé hebdomadaire", "Activité en direct et Dynamic Island", "Widgets", "Face ID", "Plusieurs emplois", "Export des données"],
+       "featureList": ["Pointage des heures en un geste", "Journées continues ou coupées", "Estimation du salaire brut et net", "Heures supplémentaires majorées (Code du travail ou convention collective : HCR, commerce alimentaire, Syntec, métallurgie, bâtiment…)", "Repas fournis, jours fériés et congés payés", "Planning synchronisé par lien iCal (Combo, Skello, Google Agenda, ADE)", "Alertes sur les temps de repos et au-delà de 10 h par jour", "Assistant IA qui répond aux questions en français", "Résumé hebdomadaire", "Activité en direct et Dynamic Island", "Widgets", "Face ID", "Plusieurs emplois", "Export des données"],
        "publisher": {"@id": SITE + "/#org"}}
 
 def strip(t):
@@ -134,10 +138,10 @@ def write_extras(texts):
 
 ## L'essentiel
 - Pointage des heures en un geste, journées continues ou coupées, fins de journée après minuit, pauses, repos, congés, absences.
-- Estimation du salaire brut et net : heures supplémentaires majorées (Code du travail : +25 % jusqu'à 43 h puis +50 % ; ou convention hôtels-cafés-restaurants), repas fournis, jours fériés, congés payés, taux horaire ou salaire mensuel.
+- Estimation du salaire brut et net : heures supplémentaires majorées (Code du travail : +25 % jusqu'à 43 h puis +50 % ; ou convention collective : hôtels-cafés-restaurants, commerce alimentaire, Syntec, métallurgie, bâtiment…), repas fournis, jours fériés, congés payés, taux horaire ou salaire mensuel.
 - Planning synchronisé par lien iCal (Combo, Skello, Google Agenda, ADE…) ou fichier .ics ; notification si le planning du lendemain change ; écart entre prévu et réalisé.
 - Statistiques par semaine, mois et année ; calendrier coloré ; compteur de congés payés.
-- Assistant intégré : résumé chaque dimanche, alertes au-delà de 10 h par jour, sur l'amplitude et sur le repos minimum de 11 h, questions en français.
+- Assistant IA intégré : répond en français aux questions sur ses heures, son salaire et ses congés, à partir de ses propres données (après accord) ; résumé chaque dimanche, alertes au-delà de 10 h par jour, sur l'amplitude et sur le repos minimum de 11 h, questions en français.
 - iPhone : activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, Face ID, rappels, notifications.
 - Plusieurs emplois, chacun avec son contrat et son planning ; export et suppression des données.
 - Données hébergées dans l'Union européenne (Irlande), sans publicité ni pistage ; l'employeur n'a pas accès aux données.
@@ -151,8 +155,13 @@ def write_extras(texts):
     full = "# iolite : texte intégral du site\n\n" + '\n\n'.join(f"## {PAGES[n][1]}\nAdresse : {SITE}{PAGES[n][0]}\n\n{t}" for n, t in texts.items())
     open(os.path.join(OUT, 'llms-full.txt'), 'w').write(full + '\n')
 
+def ver(f):
+    import hashlib
+    return hashlib.sha1(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:10]
+
 def main():
     layout = open(os.path.join(ROOT, 'layout.html'), encoding='utf-8').read()
+    layout = layout.replace('{{v_css}}', ver('site.css')).replace('{{v_js}}', ver('site.js'))
     texts = {}
     for name, (path, title, desc, crumb) in PAGES.items():
         body = open(os.path.join(ROOT, 'pages', name + '.html'), encoding='utf-8').read()
@@ -163,7 +172,9 @@ def main():
                 .replace('{{jsonld}}', jsonld(name, url, title, desc, crumb, body)).replace('{{body}}', body))
         texts[name] = strip(expand(body))
         page = re.sub(r'data-nav="%s"' % re.escape(name), 'data-nav="%s" aria-current="page"' % name, page)
-        open(os.path.join(OUT, name + '.html'), 'w', encoding='utf-8').write(expand(page))
+        out = expand(page)
+        if pre: out = out.replace('loading="lazy" decoding="async"', 'fetchpriority="high" decoding="async"', 3 if name == 'index' else 1)
+        open(os.path.join(OUT, name + '.html'), 'w', encoding='utf-8').write(out)
         print('écrit', name + '.html')
     write_extras(texts)
     print('écrit sitemap.xml, robots.txt, llms.txt, llms-full.txt')

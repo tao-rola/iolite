@@ -2,9 +2,9 @@
   <div class="wrap center">
     <span class="eyebrow" data-hero>Fonctionnalités</span>
     <h1 class="display sm" data-hero><span class="ln"><span>Tout ce qu'il faut.</span></span><span class="ln"><span class="grad">Rien de compliqué.</span></span></h1>
-    <p class="lead mx" data-hero>Pointage, salaire net, planning, statistiques et assistant&nbsp;: de votre premier pointage à votre fiche de paie, iolite s'occupe des calculs.</p>
+    <p class="lead mx" data-hero>Pointage, salaire net, planning et assistant IA&nbsp;: iolite fait les calculs à votre place.</p>
     <nav class="chips" data-hero aria-label="Aller à">
-      <a href="#pointer">Pointer</a><a href="#planning">Planning</a><a href="#salaire">Salaire</a><a href="#stats">Statistiques</a><a href="#assistant">Assistant</a><a href="#reglages">Réglages</a>
+      <a href="#pointer">Pointer</a><a href="#planning">Planning</a><a href="#salaire">Salaire</a><a href="#assistant">Assistant IA</a>
     </nav>
   </div>
 </section>
@@ -19,7 +19,6 @@
         <li><b>Journées continues ou coupées</b> en deux services, avec pauses.</li>
         <li><b>Repos, congé payé, absence</b>&nbsp;: un choix suffit.</li>
         <li><b>Oubli de pointer&nbsp;?</b> Le questionnaire vous propose les horaires prévus.</li>
-        <li><b>Repas pris au travail</b> notés à chaque service.</li>
       </ul>
     </div>
     <div class="solo" data-reveal>
@@ -39,7 +38,6 @@
         <li><b>Tout lien iCal</b>&nbsp;: Combo, Skello, Google Agenda, ADE…</li>
         <li><b>Notification si demain change</b>&nbsp;: «&nbsp;Demain 10h/14h30 et 18h/23h&nbsp;».</li>
         <li><b>Écart avec le planning</b> chaque semaine et chaque mois.</li>
-        <li><b>Import d'un fichier .ics</b> si vous n'avez pas de lien.</li>
       </ul>
     </div>
     <div class="ui-scene" data-reveal>
@@ -64,7 +62,7 @@
       <h2 class="huge">Votre net,<br><span class="grad">au fil des heures.</span></h2>
       <p class="lead">Renseignez votre contrat une fois. iolite estime votre brut et votre net chaque semaine, chaque mois et sur l'année.</p>
       <ul class="ticks">
-        <li><b>Heures sup majorées</b> selon le Code du travail ou la convention HCR.</li>
+        <li><b>Heures sup majorées</b> selon le Code du travail ou votre convention (HCR, commerce alimentaire, Syntec, bâtiment…).</li>
         <li><b>Repas fournis</b>, jours fériés et congés payés pris en compte.</li>
         <li><b>Taux horaire ou salaire mensuel</b>, cotisations ajustables.</li>
       </ul>
@@ -83,34 +81,16 @@
   </div>
 </section>
 
-<section class="sec feat" id="stats">
-  <div class="wrap split rev">
-    <div data-reveal>
-      <span class="eyebrow">Statistiques</span>
-      <h2 class="huge">Tout votre mois,<br><span class="grad">en couleurs.</span></h2>
-      <p class="lead">Un calendrier pour voir d'un coup d'œil vos jours travaillés, vos alertes, vos congés et vos jours fériés. Touchez un jour pour l'ouvrir.</p>
-      <ul class="ticks">
-        <li><b>Jours travaillés, heures sup, repas</b> et écart avec le planning.</li>
-        <li><b>Compteur de congés payés</b> acquis et pris.</li>
-        <li><b>Semaine, mois, année</b>, avec votre net à chaque fois.</li>
-      </ul>
-    </div>
-    <div class="solo" data-reveal>
-      {{phone month "tilt-l" 'Calendrier du mois dans iolite'}}
-    </div>
-  </div>
-</section>
-
 <section class="sec feat" id="assistant">
   <div class="wrap split">
     <div data-reveal>
-      <span class="eyebrow">Assistant</span>
-      <h2 class="huge">iolite veille<br><span class="grad">sur vous.</span></h2>
-      <p class="lead">L'onglet iolite rassemble ce que l'app a remarqué, et répond à vos questions sur vos heures, en français.</p>
+      <span class="eyebrow">Assistant IA</span>
+      <h2 class="huge">Une IA qui répond<br><span class="grad">à vos questions.</span></h2>
+      <p class="lead">Posez vos questions en français&nbsp;: l'assistant répond à partir de vos heures, de votre contrat et de votre salaire. Il ne reçoit vos données qu'après votre accord.</p>
       <ul class="ticks">
         <li><b>Résumé chaque dimanche</b>&nbsp;: heures, heures sup, repas, net.</li>
         <li><b>Alertes</b> au-delà de 10&nbsp;h par jour, amplitude et repos trop courts.</li>
-        <li><b>Posez vos questions</b>&nbsp;: «&nbsp;Combien de congés me reste-t-il&nbsp;?&nbsp;»</li>
+        <li><b>Questions libres</b>&nbsp;: «&nbsp;Combien de congés me reste-t-il&nbsp;?&nbsp;»</li>
       </ul>
     </div>
     <div class="ui-scene" data-reveal>
@@ -126,32 +106,6 @@
   </div>
 </section>
 
-<section class="sec feat" id="reglages">
-  <div class="wrap split rev">
-    <div data-reveal>
-      <span class="eyebrow">Réglages</span>
-      <h2 class="huge">Votre contrat,<br><span class="grad">vos règles.</span></h2>
-      <p class="lead">Type de contrat, heures par semaine, salaire, convention, région, repas, rappels&nbsp;: iolite s'adapte à votre situation, et à plusieurs emplois à la fois.</p>
-      <ul class="ticks">
-        <li><b>Plusieurs emplois</b>, chacun avec son contrat et son planning.</li>
-        <li><b>Rappels</b> aux heures de votre choix.</li>
-        <li><b>Export de vos données</b> et suppression du compte.</li>
-      </ul>
-    </div>
-    <div class="ui-scene" data-reveal>
-      <div class="ui set">
-        <div class="ui-h"><b>Travail</b><span class="tag">Emploi principal</span></div>
-        <div class="st-row"><span class="st-i">{{icon calendar}}</span><span>Contrat</span><b>CDI</b></div>
-        <div class="st-row"><span class="st-i">{{icon euro}}</span><span>Salaire</span><b>35 h · 12,50 €/h</b></div>
-        <div class="st-row"><span class="st-i">{{icon chart}}</span><span>Convention</span><b>Code du travail</b></div>
-        <div class="st-row"><span class="st-i">{{icon utensils}}</span><span>Repas fournis</span><b>4,35 €</b></div>
-        <div class="st-row"><span class="st-i">{{icon bell}}</span><span>Rappel</span><b>22:00</b></div>
-        <div class="st-row"><span class="st-i">{{icon faceid}}</span><span>Face ID</span><span class="tg on"><i></i></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec">
   <div class="wrap">
     <div class="sec-h center" data-reveal>
@@ -161,7 +115,8 @@
     <div class="bento">
       <div class="bx" data-reveal><span class="bx-i">{{icon wifioff}}</span><h3>Hors connexion</h3><p>Pointez sans réseau, tout se synchronise ensuite.</p></div>
       <div class="bx" data-reveal><span class="bx-i">{{icon sync}}</span><h3>iPhone et web</h3><p>Le même compte partout, mis à jour en temps réel.</p></div>
-      <div class="bx" data-reveal><span class="bx-i">{{icon alarm}}</span><h3>Alerte 10&nbsp;h</h3><p>Une notification si votre journée dépasse 10&nbsp;h.</p></div>
+      <div class="bx" data-reveal><span class="bx-i">{{icon chart}}</span><h3>Statistiques</h3><p>Semaine, mois, année, et un calendrier coloré.</p></div>
+      <div class="bx" data-reveal><span class="bx-i">{{icon layers}}</span><h3>Plusieurs emplois</h3><p>Chacun son contrat, son salaire et son planning.</p></div>
       <div class="bx" data-reveal><span class="bx-i">{{icon calx}}</span><h3>Fin de contrat</h3><p>Un rappel une semaine avant, pour anticiper.</p></div>
       <div class="bx" data-reveal><span class="bx-i">{{icon sun}}</span><h3>Congés payés</h3><p>Le compteur se met à jour tout seul.</p></div>
       <div class="bx" data-reveal><span class="bx-i">{{icon export}}</span><h3>Export</h3><p>Toutes vos données en un clic.</p></div>
